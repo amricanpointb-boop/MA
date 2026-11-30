@@ -1,4 +1,3 @@
-
 name: Build APK
 
 on:
@@ -14,6 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Unzip project
+        shell: bash
+        run: |
+          for f in *.zip; do
+            unzip -o "$f"
+          done
+          DIR=$(find . -maxdepth 3 -name "settings.gradle" -exec dirname {} \; | head -n 1)
+          if [ -n "$DIR" ] && [ "$DIR" != "." ]; then
+            cp -rf "$DIR"/. .
+          fi
 
       - uses: actions/setup-java@v4
         with:
